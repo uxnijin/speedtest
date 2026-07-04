@@ -9,7 +9,7 @@
   const goLabel = $('goLabel');
   const fill = document.querySelector('.gauge-fill');
   const log = $('log');
-  
+
   const els = {
     ping: $('ping'), jitter: $('jitter'),
     download: $('download'), upload: $('upload'), ip: $('ip')
@@ -156,7 +156,7 @@
       try {
         await fetch(DOWN_URL(0), { cache: 'no-store', mode: 'cors' });
         loadedPings.push(performance.now() - t0);
-      } catch {}
+      } catch { }
     }, 1000);
   }
 
@@ -358,7 +358,7 @@
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `speedtest_history_${new Date().toISOString().slice(0,10)}.csv`);
+    link.setAttribute("download", `speedtest_history_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

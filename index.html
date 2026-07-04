@@ -1,212 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Speed Test by Nijin</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Test by Nijin</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<div class="noise"></div>
+  <div class="noise"></div>
 
-<main class="stage">
+  <main class="stage">
 
-  <header class="masthead">
-    <div class="logo-wrap">
-      <span class="mark">◍</span>
-      <span class="brand">SPEED TEST BY NIJIN</span>
-    </div>
-    <button id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark theme">
-      <!-- Sun icon (shows in dark mode) -->
-      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2"></path>
-        <path d="M12 20v2"></path>
-        <path d="M4.93 4.93l1.41 1.41"></path>
-        <path d="M17.66 17.66l1.41 1.41"></path>
-        <path d="M2 12h2"></path>
-        <path d="M20 12h2"></path>
-        <path d="M6.34 17.66l-1.41 1.41"></path>
-        <path d="M19.07 4.93l-1.41 1.41"></path>
+    <header class="masthead">
+      <div class="logo-wrap">
+        <span class="mark">◍</span>
+        <span class="brand">INTERNET SPEED TEST</span>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark theme">
+        <!-- Sun icon (shows in dark mode) -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="M4.93 4.93l1.41 1.41"></path>
+          <path d="M17.66 17.66l1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="M6.34 17.66l-1.41 1.41"></path>
+          <path d="M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Moon icon (shows in light mode) -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="gauge-wrap">
+      <svg class="gauge" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--gauge-grad-start)" />
+            <stop offset="100%" stop-color="var(--gauge-grad-end)" />
+          </linearGradient>
+        </defs>
+        <circle class="gauge-track" cx="120" cy="120" r="104"></circle>
+        <circle class="gauge-fill" cx="120" cy="120" r="104"></circle>
+        <g class="ticks" id="ticks"></g>
       </svg>
-      <!-- Moon icon (shows in light mode) -->
-      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-      </svg>
+
+      <div class="gauge-center">
+        <div class="reading" id="reading">0.0</div>
+        <div class="unit">Mbps</div>
+        <div class="phase" id="phase">ready</div>
+      </div>
+    </section>
+
+    <button class="go" id="go">
+      <span id="goLabel">Run Test</span>
     </button>
-  </header>
 
-  <section class="gauge-wrap">
-    <svg class="gauge" viewBox="0 0 240 240">
-      <defs>
-        <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="var(--gauge-grad-start)" />
-          <stop offset="100%" stop-color="var(--gauge-grad-end)" />
-        </linearGradient>
-      </defs>
-      <circle class="gauge-track" cx="120" cy="120" r="104"></circle>
-      <circle class="gauge-fill" cx="120" cy="120" r="104"></circle>
-      <g class="ticks" id="ticks"></g>
-    </svg>
-
-    <div class="gauge-center">
-      <div class="reading" id="reading">0.0</div>
-      <div class="unit">Mbps</div>
-      <div class="phase" id="phase">ready</div>
-    </div>
-  </section>
-
-  <button class="go" id="go">
-    <span id="goLabel">Run Test</span>
-  </button>
-
-  <section class="stats" id="stats">
-    <div class="stat">
-      <span class="stat-label">Ping</span>
-      <span class="stat-value" id="ping">—</span>
-      <span class="stat-suffix">ms</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Jitter</span>
-      <span class="stat-value" id="jitter">—</span>
-      <span class="stat-suffix">ms</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Download</span>
-      <span class="stat-value" id="download">—</span>
-      <span class="stat-suffix">Mbps</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Upload</span>
-      <span class="stat-value" id="upload">—</span>
-      <span class="stat-suffix">Mbps</span>
-    </div>
-  </section>
-
-  <section class="meta">
-    <div class="meta-row">
-      <span class="meta-key">IP address</span>
-      <span class="meta-val" id="ip">—</span>
-    </div>
-    <div class="meta-row">
-      <span class="meta-key">Server</span>
-      <span class="meta-val">Cloudflare, nearest edge</span>
-    </div>
-    <div class="meta-row">
-      <span class="meta-key">Log</span>
-      <span class="meta-val" id="log">idle</span>
-    </div>
-  </section>
-
-  <section class="advanced-panel" id="advancedPanel">
-    <button class="advanced-header" id="advancedToggle" aria-expanded="false">
-      <span class="advanced-title">Advanced Diagnostics & History</span>
-      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </button>
-    
-    <div class="advanced-content" id="advancedContent" style="display: none;">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="diagnostics">Diagnostics</button>
-        <button class="tab-btn" data-tab="history">History</button>
-        <button class="tab-btn" data-tab="settings">Settings</button>
+    <section class="stats" id="stats">
+      <div class="stat">
+        <span class="stat-label">Ping</span>
+        <span class="stat-value" id="ping">—</span>
+        <span class="stat-suffix">ms</span>
       </div>
-
-      <!-- Tab Panel: Diagnostics -->
-      <div class="tab-panel active" id="tab-diagnostics">
-        <div class="diagnostics-grid">
-          <div class="diag-card">
-            <span class="diag-label">Bufferbloat Grade</span>
-            <span class="diag-value" id="diag-bloat-grade">—</span>
-            <span class="diag-sub" id="diag-bloat-desc">idle latency vs loaded latency</span>
-          </div>
-          <div class="diag-card">
-            <span class="diag-label">Stability</span>
-            <span class="diag-value" id="diag-stability">—</span>
-            <span class="diag-sub">speed consistency</span>
-          </div>
-          <div class="diag-card">
-            <span class="diag-label">Download Latency (Loaded)</span>
-            <span class="diag-value" id="diag-down-ping">—</span>
-            <span class="diag-sub">ms under download load</span>
-          </div>
-          <div class="diag-card">
-            <span class="diag-label">Upload Latency (Loaded)</span>
-            <span class="diag-value" id="diag-up-ping">—</span>
-            <span class="diag-sub">ms under upload load</span>
-          </div>
-          <div class="diag-card plan-efficiency-card" id="diag-efficiency-wrap" style="display: none; grid-column: span 2;">
-            <span class="diag-label">Plan Efficiency</span>
-            <span class="diag-value" id="diag-efficiency">—</span>
-            <span class="diag-sub" id="diag-efficiency-desc">percentage of plan speed achieved</span>
-          </div>
-        </div>
+      <div class="stat">
+        <span class="stat-label">Jitter</span>
+        <span class="stat-value" id="jitter">—</span>
+        <span class="stat-suffix">ms</span>
       </div>
-
-      <!-- Tab Panel: History -->
-      <div class="tab-panel" id="tab-history">
-        <div class="history-controls">
-          <button class="btn-sm" id="btn-export">Export CSV</button>
-          <button class="btn-sm btn-danger" id="btn-clear-history">Clear</button>
-        </div>
-        <div class="history-table-wrapper">
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Down</th>
-                <th>Up</th>
-                <th>Ping</th>
-                <th>Bloat</th>
-              </tr>
-            </thead>
-            <tbody id="history-rows">
-              <tr><td colspan="5" class="empty-history">No tests run yet</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="stat">
+        <span class="stat-label">Download</span>
+        <span class="stat-value" id="download">—</span>
+        <span class="stat-suffix">Mbps</span>
       </div>
+      <div class="stat">
+        <span class="stat-label">Upload</span>
+        <span class="stat-value" id="upload">—</span>
+        <span class="stat-suffix">Mbps</span>
+      </div>
+    </section>
 
-      <!-- Tab Panel: Settings -->
-      <div class="tab-panel" id="tab-settings">
-        <div class="settings-list">
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Connection Mode</span>
-              <span class="setting-desc">Single connection or concurrent connections</span>
+    <section class="meta">
+      <div class="meta-row">
+        <span class="meta-key">IP address</span>
+        <span class="meta-val" id="ip">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Server</span>
+        <span class="meta-val">Cloudflare, nearest edge</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Log</span>
+        <span class="meta-val" id="log">idle</span>
+      </div>
+    </section>
+
+    <section class="advanced-panel" id="advancedPanel">
+      <button class="advanced-header" id="advancedToggle" aria-expanded="false">
+        <span class="advanced-title">Advanced Diagnostics & History</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="advanced-content" id="advancedContent" style="display: none;">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="diagnostics">Diagnostics</button>
+          <button class="tab-btn" data-tab="history">History</button>
+          <button class="tab-btn" data-tab="settings">Settings</button>
+        </div>
+
+        <!-- Tab Panel: Diagnostics -->
+        <div class="tab-panel active" id="tab-diagnostics">
+          <div class="diagnostics-grid">
+            <div class="diag-card">
+              <span class="diag-label">Bufferbloat Grade</span>
+              <span class="diag-value" id="diag-bloat-grade">—</span>
+              <span class="diag-sub" id="diag-bloat-desc">idle latency vs loaded latency</span>
             </div>
-            <div class="toggle-switch">
-              <label class="switch-lbl">
-                <input type="checkbox" id="setting-threads" checked>
-                <span class="slider"></span>
-              </label>
-              <span class="toggle-text" id="toggle-thread-text">Multi-Connection</span>
+            <div class="diag-card">
+              <span class="diag-label">Stability</span>
+              <span class="diag-value" id="diag-stability">—</span>
+              <span class="diag-sub">speed consistency</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-label">Download Latency (Loaded)</span>
+              <span class="diag-value" id="diag-down-ping">—</span>
+              <span class="diag-sub">ms under download load</span>
+            </div>
+            <div class="diag-card">
+              <span class="diag-label">Upload Latency (Loaded)</span>
+              <span class="diag-value" id="diag-up-ping">—</span>
+              <span class="diag-sub">ms under upload load</span>
+            </div>
+            <div class="diag-card plan-efficiency-card" id="diag-efficiency-wrap"
+              style="display: none; grid-column: span 2;">
+              <span class="diag-label">Plan Efficiency</span>
+              <span class="diag-value" id="diag-efficiency">—</span>
+              <span class="diag-sub" id="diag-efficiency-desc">percentage of plan speed achieved</span>
             </div>
           </div>
-          
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Your ISP Plan Download Speed</span>
-              <span class="setting-desc">Calculate speed efficiency against plan</span>
+        </div>
+
+        <!-- Tab Panel: History -->
+        <div class="tab-panel" id="tab-history">
+          <div class="history-controls">
+            <button class="btn-sm" id="btn-export">Export CSV</button>
+            <button class="btn-sm btn-danger" id="btn-clear-history">Clear</button>
+          </div>
+          <div class="history-table-wrapper">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Down</th>
+                  <th>Up</th>
+                  <th>Ping</th>
+                  <th>Bloat</th>
+                </tr>
+              </thead>
+              <tbody id="history-rows">
+                <tr>
+                  <td colspan="5" class="empty-history">No tests run yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Settings -->
+        <div class="tab-panel" id="tab-settings">
+          <div class="settings-list">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label">Connection Mode</span>
+                <span class="setting-desc">Single connection or concurrent connections</span>
+              </div>
+              <div class="toggle-switch">
+                <label class="switch-lbl">
+                  <input type="checkbox" id="setting-threads" checked>
+                  <span class="slider"></span>
+                </label>
+                <span class="toggle-text" id="toggle-thread-text">Multi-Connection</span>
+              </div>
             </div>
-            <div class="setting-input-wrap">
-              <input type="number" id="setting-plan-speed" placeholder="e.g. 100" min="0">
-              <span class="input-suffix">Mbps</span>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label">Your ISP Plan Download Speed</span>
+                <span class="setting-desc">Calculate speed efficiency against plan</span>
+              </div>
+              <div class="setting-input-wrap">
+                <input type="number" id="setting-plan-speed" placeholder="e.g. 100" min="0">
+                <span class="input-suffix">Mbps</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="foot">
-    designed and developed by <a href="https://nijin.site" target="_blank" rel="noopener">Nijin</a>
-  </footer>
+    <footer class="foot">
+      designed and developed by <a href="https://nijin.site" target="_blank" rel="noopener">Nijin</a>
+    </footer>
 
-</main>
+  </main>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
